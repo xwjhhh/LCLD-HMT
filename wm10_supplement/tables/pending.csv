@@ -1,7 +1,4 @@
 ﻿id,phase,action,required
-TERM25_B00_s1,core,review,
-TERM25_B00_s2,core,reeval,followup/TERM25_B00_s2.pt
-TERM25_B00_s3,core,reeval,followup/TERM25_B00_s3.pt
 RISK_MEAN_s1,core,reeval,followup/RISK_MEAN_s1.pt
 RISK_MEAN_s2,core,reeval,followup/RISK_MEAN_s2.pt
 RISK_MEAN_s3,core,reeval,followup/RISK_MEAN_s3.pt

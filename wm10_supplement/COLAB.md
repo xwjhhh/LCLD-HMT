@@ -6,21 +6,21 @@
 
 ## 先准备 Drive 文件
 
+本页和 `colab_setup.ipynb` 保留的是旧 WM10 运行入口，仅供代码审计；它们不是新方法的运行记录，也不会把旧结果写入首次上传目录。
+
 在 Colab 的 Google Drive 中建立 MyDrive/wm10_assets/。
 
 - 放入 wm10_paper_only.zip。它解压后应包含 wm10_paper_only/runtimes/B00/pyproject.toml 和论文评测脚本。
 - data/ 中放置 g1_description/g1_29dof.xml 及其 URDF 或 mesh 资源，并放入 lafan1_g1/ 中 40 段论文动作。路径由 WM10_DATA 指向 data/。
-- 若要复评旧权重，在 inputs/main/ 和 inputs/followup/ 中按 [检查点表](snapshot/checkpoints.csv) 的相对路径放入哈希匹配文件。训练 TERM25_B00_s1 不要求这些旧权重。
+- 若要审计旧权重，在 inputs/main/ 和 inputs/followup/ 中按 [检查点表](snapshot/checkpoints.csv) 的相对路径放入哈希匹配文件。旧权重不属于新方法的输入。
 
 目前桌面下载包没有这些动作数据和模型权重。因此只 clone GitHub 还不能开始 GPU 训练。
 
-## 首个运行
+## 旧入口说明
 
-1. 打开 colab_setup.ipynb，在运行时类型选择 GPU，并确认设备显示 L4。
-2. 依次运行 Notebook 中的仓库拉取、Drive 挂载和依赖安装单元格。
-3. 运行 TERM25_B00_s1 输入检查。它对应最重要的 25 cm 局部终止对照第三个种子。历史 s1 在 750 轮中断，本入口使用新的输出目录完整重训。
-4. 输入检查成功后，单独运行该训练单元格。入口只把可见设备映射到 Colab 的物理 GPU 0，并在执行前检查空闲显存、利用率、温度、RAM 和磁盘。
-5. 任务结束后将 runs/TERM25_B00_s1 复制回 Drive。Notebook 提供了同步单元格。运行结果只有验证收据与输出文件都通过哈希检查才会打勾。
+1. 旧 Notebook 仅用于检查依赖和运行器，不要用它生成新方法结果。
+2. 新方法的训练入口、运行收据和评测结果必须单独归档到 [首次上传目录](../experiments/20261229_residual_transfer/README.md)。
+3. 只有统一评测、哈希校验和人工审查完成后，才把结果写入 `RESULTS.csv`。
 
 不要将整个 queue 文件一次传给执行入口。Colab 免费/付费运行时会回收实例，先完成一个种子并保存结果。
 

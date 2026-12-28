@@ -6,6 +6,7 @@ This repository contains the supplemental experiment scripts and a Colab L4 setu
 - Read the [experiment package guide](wm10_supplement/README.md).
 - Check the [task checklist](wm10_supplement/TASKS.md).
 - For the early three-seed main experiments and the six comparison baselines, see the [paper experiment source and run guide](paper_experiments/README.md).
+- The redesigned method is recorded in the [first-upload experiment record](experiments/20261229_residual_transfer/README.md); it contains no unmeasured scores.
 
 The repository does not contain the manuscript source, model weights, or motion datasets. Put the paper runtime ZIP and licensed assets in your own Google Drive, then follow the Colab notebook. Use only the one explicitly selected task first.
 
@@ -21,6 +22,8 @@ The original software contributions for this project are available under the [MI
 - HumanTracker evaluation geometry: [Apache License 2.0](paper_experiments/evaluation/humantracker_upstream/LICENSE). NDM Gym is an external dependency and is not redistributed here.
 
 The project license does not grant rights to the manuscript, motion datasets, robot assets, or model weights. Obtain external inputs under their own terms.
+
+The retired TERM25_B00 endpoint table and its result receipts are not part of the current tree. The new method record starts from an empty result schema and must be filled only after a fresh evaluation.
 
 ## Local updates
 

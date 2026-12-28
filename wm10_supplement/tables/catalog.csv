@@ -1,7 +1,4 @@
 ﻿id,phase,model,seed,action,base,iterations,epsilon,tau,eta,mode,repeats,eval_seed,required
-TERM25_B00_s1,core,TERM25_B00,1,review,B00,3500,,,,,,,
-TERM25_B00_s2,core,TERM25_B00,2,reeval,B00,3500,,,,,,,followup/TERM25_B00_s2.pt
-TERM25_B00_s3,core,TERM25_B00,3,reeval,B00,3500,,,,,,,followup/TERM25_B00_s3.pt
 RISK_MEAN_s1,core,RISK_MEAN,1,reeval,RISK_MLP,3500,,,,,,,followup/RISK_MEAN_s1.pt
 RISK_MEAN_s2,core,RISK_MEAN,2,reeval,RISK_MLP,3500,,,,,,,followup/RISK_MEAN_s2.pt
 RISK_MEAN_s3,core,RISK_MEAN,3,reeval,RISK_MLP,3500,,,,,,,followup/RISK_MEAN_s3.pt

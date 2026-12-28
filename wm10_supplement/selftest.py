@@ -10,15 +10,15 @@ def main(cpu):
         compile(file.read_bytes(),str(file),'exec')
     endpoint.adapted()
     jobs=tasks()
-    assert sum(t['action']=='reeval' for t in jobs.values())==6
-    assert sum(t['action']=='review' for t in jobs.values())==2
+    assert sum(t['action']=='reeval' for t in jobs.values())==4
+    assert sum(t['action']=='review' for t in jobs.values())==1
     assert sum(t['phase']=='core' and t['action']=='train' for t in jobs.values())==4
     assert len({(t['epsilon'],t['tau'],t['eta'],t['seed']) for t in jobs.values() if t['model'] in SENS})==18
     assert sum(t['phase']=='robust' for t in jobs.values())==60
     assert sum(t['phase']=='seeds' for t in jobs.values())==20
     assert sum(t['phase']=='zero' for t in jobs.values())==6
     assert all(t['base']=='RISK_MLP' and sum(x!=y for x,y in zip(SENS[t['model']],DEFAULT))==1 for t in jobs.values() if t['model'] in SENS)
-    assert len(WEIGHTMAP)==18
+    assert len(WEIGHTMAP)==16
     for key,t in jobs.items():
         if t['action']=='zero':
             z=zero.adapter(t,OUT)
@@ -27,7 +27,7 @@ def main(cpu):
             cmd=train_cmd(t,Path('test_log'))
             assert ('--pi_arch' in cmd)==(t['base'] in ('LS02','RT01'))
         if t.get('sha256'):assert len(t['sha256'])==64
-    print('PASS: inventory',len(jobs),'jobs. Twelve EMA plans verified against the 2500-entry paper index.')
+    print('PASS: inventory',len(jobs),'jobs. EMA plans verified against the 2500-entry paper index.')
     assert abs(report.p_two_tail(4.30265272975,2)-.05)<1e-9
     assert abs(report.p_two_tail(2.364624251,7)-.05)<1e-8
     sample=dict(termination_metric='whole_body',per_trajectory=[dict(traj_id=0,category='Daily',file_name='a.npz',length_ratio=1,score=.7)])
@@ -52,7 +52,7 @@ def main(cpu):
         print('PASS:',len(models),'training configurations compiled. Evaluation MDP and train.py unchanged.')
         old=run.OUT
         run.OUT=tmp/'mock'
-        job=jobs['TERM25_B00_s2']
+        job=jobs['RISK_MEAN_s1']
         f=run.prepared(job)
         save(f.parent/'r.json',{'n':1})
         save(f,dict(task=job,ok=True,results={'r.json':sha(f.parent/'r.json')}))

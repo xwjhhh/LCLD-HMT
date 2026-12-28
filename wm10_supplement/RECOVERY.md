@@ -1,16 +1,18 @@
 # 从服务器找回哪些文件
 
+本页只描述旧实验资产的审计路径。旧结果不属于当前首次上传记录，也不能作为新方法的结果或基线数字。
+
 服务器项目根目录使用环境变量 `SERVER_ROOT` 表示，下面使用相对根目录的路径。目标盘位置由 `WM10_WEIGHTS` 指定，默认 `wm10_supplement/inputs`。此次桌面目录未找到训练权重或动作 NPZ。文件路径按已有脚本和收据还原，尚未在线确认文件是否还在。
 
 ## 1　先拿小文件
 
-- `icml35_followup_v1/runs/TERM25_B00_s1/` 和 `icml35_followup_v1/runs/RISK_UNIFORM_s2/` 的 `trained.json`、`endpoint*.json`、`train/args.json`、`train/train_log.csv` 以及最后日志。缺少结果时查是否有后续同名成功运行。s1 的 Oops 是队列记录，无法据此断言实验导致了系统崩溃。
+- `icml35_followup_v1/runs/RISK_UNIFORM_s2/` 的 `trained.json`、`endpoint*.json`、`train/args.json`、`train/train_log.csv` 以及最后日志。缺少结果时查是否有后续同名成功运行。
 - `icml35_ac_v1/NOHIST_s{1,2,3}/` 与 `icml35_ac_v1/SHARED_s3/` 的同名收据、`endpoint.csv`。旧协议注明 SHARED 的前两个种子复用 PS01，另查 `icml35_ram_v2/PS01/` 的运行目录、指标和种子映射。若只找回表格，请先核对评测口径，保留在单独的历史记录中。
 - 若仍可取得，留存 `icml35_followup_v1/queue_followup.py`、对应评测器、各变体改动过的 `train.py` 和 `mdp.py`，便于审计旧实验。新入口不依赖旧队列。
 
 ## 2　找回已有的六个对照权重
 
-优先 `icml35_followup_v1/robustness_checkpoints/TERM25_B00_s2.pt` 和 `TERM25_B00_s3.pt`。其余为三个 RISK_MEAN 和一个 RISK_UNIFORM。若归档不存在，再查 `icml35_followup_v1/runs/<ID>/train/last.pt`。完整的 last.pt 较大，只需保留一份哈希相符的文件。
+优先核对三个 RISK_MEAN 和一个 RISK_UNIFORM 的旧权重。若归档不存在，再查 `icml35_followup_v1/runs/<ID>/train/last.pt`。完整的 last.pt 较大，只需保留一份哈希相符的文件。
 
 ## 3　找回四组主模型的最终 EMA
 
@@ -19,7 +21,6 @@
 [checkpoints.csv](snapshot/checkpoints.csv) 列出以上 18 份文件各自的服务器路径、目标相对路径和 SHA-256。旧主实验的哈希来自 trained.json，旧对照取自日志。两个缺少成功记录的任务及附录消融没有已核验的预期哈希，未列入自动复制。
 
 ```sh
-python -B collect.py --source /path/to/wm10 --id TERM25_B00_s2
 python -B collect.py --source /path/to/wm10 --set followup
 python -B collect.py --source /path/to/wm10 --set main
 ```
@@ -33,7 +34,7 @@ python -B collect.py --source /path/to/wm10 --set main
 ```sh
 python -B run.py --id RISK_UNIFORM_s2 --checkpoint /path/to/last.pt --sha256 HASH_FROM_RECEIPT --check
 python -B run.py --id NOHIST_s1 --checkpoint /path/to/ckpt_003500.pt --sha256 HASH_FROM_RECEIPT --check
-python -B run.py --id TERM25_B00_s1 --retrain
+python -B run.py --id RISK_UNIFORM_s2 --retrain
 ```
 
 也可把附录权重放入 `inputs/restore/NOHIST_s1.pt`，配套 `NOHIST_s1.sha256` 第一列存可信摘要。一个完整检查点若只有权重、缺训练参数或来自不同策略实现，不能直接套用。确认旧运行没有可复用结果时，`--retrain` 仅对单条恢复任务有效，仍要显式 `--execute` 才训练。750 轮的临时文件不能充当 3500 轮结果。
